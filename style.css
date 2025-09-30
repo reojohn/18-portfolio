@@ -1,0 +1,279 @@
+/* GENERAL STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  transition: background 0.5s, color 0.5s;
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+  color: #000;
+  perspective: 1500px;
+  overflow-x: hidden;
+}
+
+/* DARK MODE */
+body.dark {
+  background: linear-gradient(135deg, #000000, #111111);
+  color: #00ffe0;
+}
+
+/* NEON TEXT */
+.neon {
+  color: #00ffea;
+  text-shadow: 0 0 5px #00ffea, 0 0 10px #00ffea, 0 0 20px #00ffea, 0 0 40px #00ffd0;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* NAVIGATION */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+body.dark nav {
+  background: rgba(0,0,0,0.4);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #000;
+  transition: 0.3s;
+}
+
+body.dark nav ul li a {
+  color: #00ffea;
+}
+
+nav ul li a:hover {
+  color: #ff00ff;
+}
+
+nav button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: 0.3s;
+  background: #ff00ff;
+  color: white;
+}
+
+nav button:hover {
+  background: #ff33ff;
+  transform: scale(1.1);
+}
+
+/* GLASSMORPHISM CARDS + 3D */
+section.glass-card {
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: transform 0.5s, background 0.5s, color 0.5s, box-shadow 0.5s;
+}
+
+/* DARK MODE CARDS */
+body.dark section.glass-card {
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4); /* dark shadow by default */
+}
+
+/* PROFILE PHOTO */
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 1rem;
+  border: 3px solid #ff00ff;
+  box-shadow: 0 12px 25px rgba(255,0,255,0.5);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+/* BUTTONS */
+#edit-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background: #00ffea;
+  color: black;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+#edit-btn:hover {
+  transform: scale(1.1) translateZ(10px);
+  background: #00ffff;
+}
+
+/* LINKS */
+a {
+  color: #ff00ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 3D Tilt Animation */
+.tilt:hover {
+  transform: rotateY(15deg) rotateX(10deg) translateZ(20px);
+}
+
+/* TYPEWRITER EFFECT */
+#intro-text {
+  overflow: hidden;
+  border-right: .15em solid #ff00ff;
+  white-space: nowrap;
+  animation: typing 3s steps(30, end), blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* CONTACT ICONS */
+#contact i {
+  margin-right: 0.5rem;
+  color: #ff00ff;
+  transition: 0.3s;
+}
+
+#contact i:hover {
+  color: #00ffea;
+}
+
+/* LIGHT MODE CARD HOVER GLOW */
+body.light section.glass-card.tilt:hover {
+  box-shadow: 0 0 50px #ff00ff;
+}
+
+/* DARK MODE CARD HOVER GLOW ONLY ON HOVER */
+body.dark section.glass-card.tilt:hover {
+  box-shadow: 0 0 50px #ff00ff; /* purple glow only on hover */
+}
+
+/* LIGHT MODE ADJUSTMENTS */
+body.light {
+  background: #f5f5f5; /* lighter background */
+  color: #111; /* main text color for readability */
+}
+
+/* Adjust neon headers in light mode */
+body.light .neon {
+  color: #ff00ff; /* shows well on light bg */
+  text-shadow: 0 0 5px #ff99ff, 0 0 10px #ff99ff, 0 0 20px #ff99ff, 0 0 40px #ff99ff;
+}
+
+/* Links readable in light mode */
+body.light a {
+  color: #6200ea;
+}
+
+body.light a:hover {
+  color: #ff00ff;
+}
+
+/* Glass cards in light mode */
+body.light .glass-card {
+  background: rgba(255, 255, 255, 0.3);
+  color: #111;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+
+/* NAVIGATION LINK STYLING - Glass + Neon */
+nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #000;
+  padding: 0.6rem 1.2rem;
+  border-radius: 15px;
+  position: relative;
+  transition: 0.3s, color 0.3s, backdrop-filter 0.3s;
+  z-index: 0;
+  background: rgba(255, 255, 255, 0.15); /* glass effect */
+  backdrop-filter: blur(10px); /* blur background */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Dark mode link glass */
+body.dark nav ul li a {
+  color: #00ffea;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 20px rgba(255,0,255,0.3);
+}
+
+/* Hover effect - neon glowing border + background pop */
+nav ul li a::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  border-radius: 18px;
+  background: linear-gradient(45deg, #ff00ff, #00ffea, #ff00ff, #00ffea);
+  background-size: 400%;
+  filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: -1;
+  animation: glow 10s linear infinite;
+}
+
+/* Hover state - glass + glow */
+nav ul li a:hover::before {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+nav ul li a:hover {
+  color: #fff;
+  transform: translateZ(5px);
+}
+
+/* Click/focus effect */
+nav ul li a:active,
+nav ul li a:focus {
+  color: #fff;
+  transform: translateZ(2px);
+  box-shadow: 0 0 15px #ff00ff, 0 0 25px #00ffea;
+}
+
+/* Neon glow animation */
+@keyframes glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
